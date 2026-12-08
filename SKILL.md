@@ -5,15 +5,22 @@ description: Use this skill when the user asks about zhongyishijia and needs pac
 
 > ## ⚠️ 三 skill 同步铁律 (2026-08-09 老锅新增)
 >
-> **使用本 skill 之前必须先拉取远端最新**:
+> **使用本 skill 之前必须先拉取远端最新** (目录名 = `zhongyishijia-skill`, 不是 frontmatter 注册名 `zhongyishijia-expert-mentor-lineage`):
 >
 > ```bash
-> cd ~/.hermes/skills/zhongyishijia-expert-mentor-lineage && git pull --rebase
+> cd ~/.hermes/skills/zhongyishijia-skill
+> git fetch origin
+> # 本地分支可能与 origin/main 无共同祖先 (当初是 re-init 的快照而非 clone),
+> # 此时 pull --rebase 必定失败。先查:
+> git merge-base HEAD origin/main || echo "无共同祖先 —— 跳过 pull, 报给老锅"
 > ```
 >
 > **使用本 skill 之后必须询问** 老锅是否要把本地更新推送到远端——不能擅自 push, 也不要忘记问。
-> 主动报告 `git status -sb` + `git log @{u}..HEAD` 让老锅看到是否有未推送 commit。
+> 主动报告 `git status -sb` + 未推送 commit 列表让老锅看到是否有未推送 commit。
+> 注意: 本分支未设上游追踪时 `git log @{u}..HEAD` 会 fatal, 改用 `git log origin/main..HEAD`。
 > 分支策略: 本 skill 在 `feat/*` 分支 (按 Git 硬约束, main 由老锅手动 PR)。
+>
+> 完整审计流程 (定位 / git 状态 / 数据层实测 / 无关历史的恢复候选) 见 skill `hermes-skill-repo-audit`。
 
 ## ⚠️ 1 处同步铁律 (新增 2026-09-17)
 
